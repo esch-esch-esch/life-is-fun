@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5 Stages</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #000;
+      color: #fff;
+      font-family: "Times New Roman", Times, serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .page {
+      display: none;
+      min-height: 100vh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2rem;
+    }
+    .page.active {
+      display: flex;
+    }
+    /* Intro page */
+    .intro-page .intro-text {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      line-height: 1.6;
+    }
+    .intro-page .nav-area {
+      padding-bottom: 2rem;
+    }
+    /* Image pages */
+    .image-page .page-title {
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    .image-page .gallery {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      justify-content: center;
+      align-items: center;
+      max-width: 1200px;
+      padding: 1rem 0;
+    }
+    .image-page .gallery img {
+      max-width: 100%;
+      height: auto;
+      max-height: 50vh;
+      object-fit: contain;
+    }
+    .image-page .gallery.triple {
+      flex-direction: row;
+      flex-wrap: nowrap;
+      width: 100%;
+      max-width: none;
+      gap: 2.5rem;
+    }
+    .image-page .gallery.triple .gallery-cell {
+      flex: 1 1 0;
+      min-width: 0;
+      aspect-ratio: 4/3;
+      max-height: 50vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .image-page .gallery.triple .gallery-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      max-height: none;
+    }
+    .nav-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      padding: 1.5rem 0;
+    }
+    .arrow-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      font-size: 2.5rem;
+      padding: 0.5rem;
+      transition: opacity 0.2s;
+    }
+    .arrow-btn:hover {
+      opacity: 0.7;
+    }
+    .arrow-btn:disabled,
+    .arrow-btn.hidden {
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .arrow-placeholder {
+      width: 3rem;
+      height: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Intro -->
+  <section class="page intro-page active" data-page="0">
+    <div class="intro-text">
+      You are born. Life is fun.
+    </div>
+    <div class="nav-area">
+      <button class="arrow-btn" id="intro-forward" aria-label="Next">→</button>
+    </div>
+  </section>
+
+  <!-- 1. Discovery -->
+  <section class="page image-page" data-page="1">
+    <h1 class="page-title">1. Discovery</h1>
+    <div class="gallery">
+      <img src="Discovery.jpg" alt="Discovery">
+      <img src="Discovery2.jpeg" alt="Discovery 2">
+    </div>
+    <div class="nav-area">
+      <button class="arrow-btn nav-back" aria-label="Previous">←</button>
+      <button class="arrow-btn nav-forward" aria-label="Next">→</button>
+    </div>
+  </section>
+
+  <!-- 2. Exploration -->
+  <section class="page image-page" data-page="2">
+    <h1 class="page-title">2. Exploration</h1>
+    <div class="gallery">
+      <img src="Exploration.jpg" alt="Exploration">
+      <img src="Exploration2.jpg" alt="Exploration 2">
+    </div>
+    <div class="nav-area">
+      <button class="arrow-btn nav-back" aria-label="Previous">←</button>
+      <button class="arrow-btn nav-forward" aria-label="Next">→</button>
+    </div>
+  </section>
+
+  <!-- 3. Creation -->
+  <section class="page image-page" data-page="3">
+    <h1 class="page-title">3. Creation</h1>
+    <div class="gallery">
+      <img src="Creation.jpg" alt="Creation">
+      <img src="Creation2.jpg" alt="Creation 2">
+    </div>
+    <div class="nav-area">
+      <button class="arrow-btn nav-back" aria-label="Previous">←</button>
+      <button class="arrow-btn nav-forward" aria-label="Next">→</button>
+    </div>
+  </section>
+
+  <!-- 4. Rediscovery -->
+  <section class="page image-page" data-page="4">
+    <h1 class="page-title">4. Rediscovery</h1>
+    <div class="gallery">
+      <img src="Rediscovery.jpg" alt="Rediscovery">
+      <img src="Rediscovery2.jpg" alt="Rediscovery 2">
+    </div>
+    <div class="nav-area">
+      <button class="arrow-btn nav-back" aria-label="Previous">←</button>
+      <button class="arrow-btn nav-forward" aria-label="Next">→</button>
+    </div>
+  </section>
+
+  <!-- 5. Remember -->
+  <section class="page image-page" data-page="5">
+    <h1 class="page-title">5. Remember</h1>
+    <div class="gallery triple">
+      <div class="gallery-cell"><img src="Remember.jpg" alt="Remember"></div>
+      <div class="gallery-cell"><img src="Remember2.jpg" alt="Remember 2"></div>
+      <div class="gallery-cell"><img src="Remember3.jpg" alt="Remember 3"></div>
+    </div>
+    <div class="nav-area">
+      <button class="arrow-btn nav-back" aria-label="Previous">←</button>
+      <span class="arrow-placeholder"></span>
+    </div>
+  </section>
+
+  <script>
+    const pages = document.querySelectorAll('.page');
+    const totalPages = pages.length;
+
+    function showPage(index) {
+      pages.forEach((p, i) => p.classList.toggle('active', i === index));
+    }
+
+    document.getElementById('intro-forward').addEventListener('click', () => showPage(1));
+
+    document.querySelectorAll('.nav-forward').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const page = btn.closest('.page');
+        const idx = parseInt(page.dataset.page, 10);
+        showPage(idx + 1);
+      });
+    });
+
+    document.querySelectorAll('.nav-back').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const page = btn.closest('.page');
+        const idx = parseInt(page.dataset.page, 10);
+        showPage(idx - 1);
+      });
+    });
+  </script>
+</body>
+</html>
